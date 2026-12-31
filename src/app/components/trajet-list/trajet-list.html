@@ -1,0 +1,39 @@
+<section class="trajets">
+  
+
+
+
+
+@if (loading()) {
+
+  <p>Chargement des trajets...</p>
+
+} @else if (err()) {
+
+  <p class="error">{{ err() }}</p>
+
+  <button (click)="chargerTrajets()">
+    Réessayer
+  </button>
+
+} @else {
+
+  <section class="trajets">
+
+    @for (trajet of trajets(); track trajet.id) {
+
+      <app-trajet-card
+        [trajet]="trajet"
+        (voirDetails)="afficherDetails($event)">
+      </app-trajet-card>
+
+    } @empty {
+
+      <p>Aucun trajet disponible.</p>
+
+    }
+
+  </section>
+
+}
+</section>

@@ -1,0 +1,88 @@
+.trajet-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trajet-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card-header,
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  background: #dcfce7;
+  color: #166534;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.date {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0;
+}
+
+.route-point {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.time {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.route-line {
+  color: #2563eb;
+  font-size: 24px;
+}
+
+.driver {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+  margin-bottom: 20px;
+}
+
+.driver p {
+  color: #6b7280;
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.card-footer {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-footer button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.card-footer button:hover {
+  background: #1d4ed8;
+}

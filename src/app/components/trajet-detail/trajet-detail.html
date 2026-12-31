@@ -1,0 +1,59 @@
+<section class="detail-card selection-card">
+
+  <h2>Choisir votre portion de trajet</h2>
+
+  <div class="form-group">
+    <label for="depart">Point de départ</label>
+
+    <select
+      id="depart"
+      [value]="selectedDepartId() ?? ''"
+      (change)="selectionnerDepart($event)">
+
+      <option value="" disabled>Choisir un départ</option>
+
+      @for (point of points(); track point.id) {
+        <option [value]="point.id">
+          {{ point.ville }} - {{ point.heurePassage }}
+        </option>
+      }
+
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="arrivee">Point d'arrivée</label>
+
+    <select
+      id="arrivee"
+      [value]="selectedArriveeId() ?? ''"
+      [disabled]="selectedDepartId() === null"
+      (change)="selectionnerArrivee($event)">
+
+      <option value="" disabled>Choisir une arrivée</option>
+
+      @for (point of arriveesDisponibles(); track point.id) {
+        <option [value]="point.id">
+          {{ point.ville }} - {{ point.heurePassage }}
+        </option>
+      }
+
+    </select>
+  </div>
+
+  @if (departSelectionne(); as depart) {
+    <p>
+      Départ sélectionné : <strong>{{ depart.ville }}</strong>
+    </p>
+  }
+
+  @if (selectedArriveeId() !== null) {
+    <p>
+      Arrivée sélectionnée :
+      <strong>
+        {{ points().find(p => p.id === selectedArriveeId())?.ville }}
+      </strong>
+    </p>
+  }
+
+</section>

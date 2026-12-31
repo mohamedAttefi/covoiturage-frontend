@@ -1,0 +1,67 @@
+<article class="trajet-card">
+
+  <div class="card-header">
+    <span class="status">
+      {{ trajet().statut }}
+    </span>
+
+    <span class="date">
+      {{ trajet().dateDepart | date:'dd/MM/yyyy' }}
+    </span>
+  </div>
+
+  <div class="route">
+
+    <div class="route-point">
+      <span class="time">
+        {{ depart()?.heurePassage }}
+      </span>
+
+      <strong>
+        {{ depart()?.ville }}
+      </strong>
+    </div>
+
+    <div class="route-line">
+      <span>→</span>
+    </div>
+
+    <div class="route-point">
+      <span class="time">
+        {{ arrivee()?.heurePassage }}
+      </span>
+
+      <strong>
+        {{ arrivee()?.ville }}
+      </strong>
+    </div>
+
+  </div>
+
+  <div class="driver">
+    <div>
+      <strong>
+        {{ trajet().conducteur.prenom }}
+        {{ trajet().conducteur.nom }}
+      </strong>
+
+      <p>
+        {{ trajet().vehicule.marque }}
+        {{ trajet().vehicule.modele }}
+      </p>
+    </div>
+  </div>
+
+  <div class="card-footer">
+
+    <span>
+      {{ trajet().placesRestantes }} places disponibles
+    </span>
+
+    <button (click)="onVoirDetails()">
+      Voir détails
+    </button>
+
+  </div>
+
+</article>
